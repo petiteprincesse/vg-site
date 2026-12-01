@@ -5,10 +5,11 @@ type Props = {
   narrow: string;
   className?: string;
   breakpoint?: number;
+  priority?: boolean;
 };
 
-export function ArtDirectedBackdrop({ wide, narrow, className, breakpoint = 900 }: Props) {
-  const common = { alt: '', fill: true, sizes: '100vw', quality: 90 } as const;
+export function ArtDirectedBackdrop({ wide, narrow, className, breakpoint = 900, priority = false }: Props) {
+  const common = { alt: '', fill: true, sizes: '100vw', quality: 90, priority } as const;
   const {
     props: { srcSet: wideSrcSet },
   } = getImageProps({ ...common, src: wide });

@@ -4,7 +4,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(180px, 30%)) minmax(0, 1fr);
   padding-block: var(--space-16) calc(var(--space-16) - 1px);
   border-block-end: 1px solid var(--border);
   scroll-margin-top: 96px;

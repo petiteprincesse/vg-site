@@ -8,25 +8,21 @@
 }
 
 .trail {
-  opacity: 0.4;
+  color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .caret {
   position: relative;
-  display: inline-block;
-  width: 0;
-  height: 1em;
-  vertical-align: -0.12em;
 }
 
 .caret::after {
   content: '';
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 0.04em;
+  inset-inline-end: -0.06em;
   width: max(2px, 0.07em);
   border-radius: 1px;
-  background: currentColor;
+  background: var(--on-surface);
   animation: blink 0.9s steps(1, end) infinite;
 }
 

@@ -20,6 +20,7 @@ export function Hero() {
           wide="/img/gradient-hero.jpg"
           narrow="/img/gradient-hero-mobile.jpg"
           className={styles.gradient}
+          priority
         />
 
         <Container className={styles.panelInner}>

@@ -29,6 +29,8 @@ export function SplitText({
 }: SplitTextProps) {
   const Component = motion[as] as ElementType;
   const interval = by === 'char' ? 0.035 : 0.07;
+  const text = lines.join(' ');
+  const labelled = as.startsWith('h');
   const trigger = immediate
     ? { initial: 'hidden', animate: 'visible' }
     : { initial: 'hidden', whileInView: 'visible', viewport: { once: true, amount: 0.6 } };
@@ -37,10 +39,11 @@ export function SplitText({
     <Component
       id={id}
       className={cn(styles.root, className)}
-      aria-label={lines.join(' ')}
+      aria-label={labelled ? text : undefined}
       variants={{ hidden: {}, visible: { transition: { delayChildren: stagger(interval, { startDelay: delay }) } } }}
       {...trigger}
     >
+      {labelled ? null : <span className="visuallyHidden">{text}</span>}
       {lines.map((line, lineIndex) => (
         <Fragment key={lineIndex}>
           {lineIndex > 0 ? ' ' : null}

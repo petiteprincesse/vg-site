@@ -71,6 +71,8 @@ export function Typewriter({
   }, [inView, phase, reduce, total, speed, maxDuration, delay]);
 
   const Component = as as ElementType;
+  const pendingClass = phase === 'armed' && hideUntilTyped && !inView ? styles.pendingJs : styles.pending;
+  const caretAt = !done && inView ? Math.min(count, total) - 1 : -2;
   let offset = 0;
 
   return (
@@ -78,21 +80,29 @@ export function Typewriter({
       {parts.map((part, index) => {
         const start = offset;
         offset += part.text.length;
-        const typed = Math.max(0, Math.min(part.text.length, count - start));
-        const settled = done ? typed : Math.max(0, Math.min(typed, count - TRAIL - start));
-        const caretHere = !done && inView && count >= start && (count < offset || index === parts.length - 1);
+        const separator = index < parts.length - 1 ? ' ' : null;
+
+        if (done || count <= 0) {
+          return (
+            <span key={index} className={part.className}>
+              {done ? part.text : <span className={pendingClass}>{part.text}</span>}
+              {separator}
+            </span>
+          );
+        }
 
         return (
           <span key={index} className={part.className}>
-            {part.text.slice(0, settled)}
-            {typed > settled ? <span className={styles.trail}>{part.text.slice(settled, typed)}</span> : null}
-            {caretHere ? <span className={styles.caret} aria-hidden /> : null}
-            {typed < part.text.length ? (
-              <span className={phase === 'armed' && hideUntilTyped && !inView ? styles.pendingJs : styles.pending}>
-                {part.text.slice(typed)}
-              </span>
-            ) : null}
-            {index < parts.length - 1 ? ' ' : null}
+            {Array.from(part.text, (char, charIndex) => {
+              const at = start + charIndex;
+              const state = at >= count ? pendingClass : at >= count - TRAIL ? styles.trail : undefined;
+              return (
+                <span key={charIndex} className={cn(state, at === caretAt && styles.caret)}>
+                  {char}
+                </span>
+              );
+            })}
+            {separator}
           </span>
         );
       })}
