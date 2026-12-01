@@ -47,12 +47,6 @@ export const teamGroups: readonly TeamGroup[] = [
         role: 'Руководитель проекта «Лига вузов»',
         photo: { src: '/img/team/anastasiya-grishaeva.jpg', width: 700, height: 975, position: 'center 18%' },
       },
-      {
-        id: 'igor-pomazkov',
-        name: 'Игорь Помазков',
-        role: 'Руководитель Венчурных игр для стартапов старших стадий',
-        photo: { src: '/img/team/igor-pomazkov.jpg', width: 1243, height: 1800, position: 'center 4%' },
-      },
     ],
   },
 ];

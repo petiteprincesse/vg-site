@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import type { CSSProperties } from 'react';
 import { historyEvents, historySection } from '@/content/history';
 import { Accordion, type AccordionItemModel } from '@/components/ui/Accordion';
@@ -10,13 +10,29 @@ import grid from '@/styles/grid.module.css';
 import { cn } from '@/lib/cn';
 import styles from './History.module.css';
 
+function posterUrl(src: string) {
+  return getImageProps({ src, alt: '', width: 480, height: 360 }).props.src;
+}
+
 const items: AccordionItemModel[] = historyEvents.map((event) => ({
   id: event.id,
   aside: event.year,
   title: event.title,
   panel: (
     <div className={styles.panel}>
-      <p className={styles.summary}>{event.summary}</p>
+      <div className={styles.details}>
+        <p className={styles.summary}>{event.summary}</p>
+        {event.description ? <p className={styles.description}>{event.description}</p> : null}
+        {event.highlights?.length ? (
+          <ul className={styles.highlights} aria-label="Программа">
+            {event.highlights.map((item) => (
+              <li key={item} className={styles.highlight}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
 
       <ul className={styles.gallery} style={{ '--cols': Math.max(3, event.gallery.length) } as CSSProperties}>
         {event.gallery.map((media, index) => (
@@ -37,7 +53,7 @@ const items: AccordionItemModel[] = historyEvents.map((event) => ({
               <video
                 className={styles.shotImage}
                 src={media.src}
-                poster={media.poster}
+                poster={posterUrl(media.poster)}
                 aria-label={media.alt}
                 autoPlay
                 muted

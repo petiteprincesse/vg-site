@@ -23,20 +23,35 @@ export const newsSection = {
 
 export const news: readonly NewsItem[] = [
   {
+    id: 'techweek-2026',
+    tag: 'Мероприятия',
+    title: 'Международные игры на TechWeek',
+    date: '2026-11-18',
+    excerpt:
+      '20-е Венчурные игры прошли в международном формате на форуме TechWeek: стартапы сошлись в «Баттле достижений».',
+    href: '#event-16',
+    image: {
+      src: '/img/events/16/1.jpg',
+      width: 2400,
+      height: 1599,
+      alt: 'Участники «Баттла достижений» на международных Венчурных играх на форуме TechWeek',
+      side: 'end',
+    },
+  },
+  {
     id: 'investment-leaders-2026',
-    tag: 'Анонс',
-    title: 'Игры на Investment Leaders Forum',
+    tag: 'Мероприятия',
+    title: 'Игры на форуме Investment Leaders',
     date: '2026-11-14',
     excerpt:
-      '14 ноября — Венчурные игры в треке «Новый русский венчур». Приглашаем стартапы с первой выручкой и старше.',
-    href: '#upcoming',
+      'Daily Challenge провели на форуме трек «Новый русский венчур»: стендапы фаундеров и инвесторов, M&A-секцию и 19-е Венчурные игры.',
+    href: '#event-15',
     image: {
-      src: '/img/upcoming/investment-leaders-forum-2026.jpg',
-      width: 1080,
-      height: 1080,
-      alt: 'Investment Leaders Forum 2026, 14 ноября, Москва',
-      side: 'end',
-      position: 'center top',
+      src: '/img/events/15/1.jpg',
+      width: 2400,
+      height: 1599,
+      alt: 'Финалисты и ведущие 19-х Венчурных игр на форуме Investment Leaders',
+      side: 'start',
     },
   },
   {
@@ -63,54 +78,6 @@ export const news: readonly NewsItem[] = [
     excerpt:
       '17-ые Венчурные игры прошли на форуме «Время Цифры»: стартапы представили проекты экспертам и инвесторам.',
     href: '#event-13',
-    image: {
-      src: '/img/events/13/3.jpg',
-      width: 2400,
-      height: 1800,
-      alt: 'Питч стартапа на форуме «Время Цифры»',
-      side: 'start',
-    },
-  },
-  {
-    id: 'rvf-kazan-2026',
-    tag: 'Мероприятия',
-    title: '16-е Венчурные игры в Казани',
-    date: '2026-04-09',
-    excerpt:
-      'Daily Challenge провели Венчурные игры на Российском Венчурном Форуме — на большой сцене и в формате баттла.',
-    href: '#event-12',
     wide: true,
-  },
-  {
-    id: 'league-plekhanov-2026',
-    tag: 'Лига ВУЗов',
-    title: '«Лига ВУЗов» в РЭУ им. Плеханова',
-    date: '2026-03-13',
-    excerpt:
-      '15-е Венчурные игры проекта Daily Challenge «Лига ВУЗов»: студенческие стартапы вышли на сцену РЭУ.',
-    href: '#event-11',
-    image: {
-      src: '/img/events/11/2.jpg',
-      width: 2207,
-      height: 2400,
-      alt: 'Зал РЭУ им. Г. В. Плеханова во время «Лиги ВУЗов»',
-      side: 'end',
-    },
-  },
-  {
-    id: 'msu-science-park-2026',
-    tag: 'Мероприятия',
-    title: 'Венчурные игры в Научном парке МГУ',
-    date: '2026-02-12',
-    excerpt:
-      '14-е Венчурные игры Daily Challenge собрали стартапы, экспертов и инвесторов в Научном парке МГУ.',
-    href: '#event-10',
-    image: {
-      src: '/img/events/10/1.jpg',
-      width: 2400,
-      height: 1800,
-      alt: 'Участники и эксперты Венчурных игр в Научном парке МГУ',
-      side: 'start',
-    },
   },
 ];

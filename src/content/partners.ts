@@ -62,4 +62,10 @@ export const partners: readonly Partner[] = [
     categories: ['telegram', 'media'],
     logo: { src: '/img/partners/study-grants.jpg', width: 720, height: 720, fit: 'badge' },
   },
+  {
+    id: 'dostaevsky',
+    name: 'Достаевский — доставка пиццы',
+    categories: [],
+    logo: { src: '/img/partners/dostaevsky.png', width: 1000, height: 302, fit: 'contain' },
+  },
 ];

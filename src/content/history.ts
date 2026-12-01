@@ -7,6 +7,8 @@ export type HistoryEvent = {
   readonly year: string;
   readonly title: string;
   readonly summary: string;
+  readonly description?: string;
+  readonly highlights?: readonly string[];
   readonly date?: string;
   readonly gallery: readonly HistoryMedia[];
 };
@@ -15,10 +17,10 @@ export const historySection = {
   eyebrow: 'преимущества',
   title: 'История игр',
   body: [
-    'С 2024 года мы провели 18 Венчурных игр — от первого отборочного этапа в Кемеровской области до Российского Венчурного Форума в Казани и Премии Христофора Леденцова.',
+    'С 2024 года мы провели 20 Венчурных игр — от первого отборочного этапа в Кемеровской области до Российского Венчурного Форума в Казани и международных игр на форуме TechWeek.',
     'Ниже — хроника игр: площадки, даты и кадры со сцены.',
   ],
-  defaultOpenId: 'event-14',
+  defaultOpenId: 'event-16',
 } as const;
 
 const img = (folder: string, index: number, width: number, height: number, alt: string): HistoryMedia => ({
@@ -30,6 +32,39 @@ const img = (folder: string, index: number, width: number, height: number, alt: 
 });
 
 export const historyEvents: readonly HistoryEvent[] = [
+  {
+    id: 'event-16',
+    year: '2026',
+    date: '2026-11-18',
+    title: 'Международные игры на форуме TechWeek',
+    summary: '20-е Венчурные игры от Daily Challenge на форуме TechWeek (18 ноября 2026)',
+    gallery: [
+      img('16', 1, 2400, 1599, 'Участники «Баттла достижений» на международных Венчурных играх на форуме TechWeek'),
+      img('16', 2, 2400, 1599, 'Питч стартапа на международных Венчурных играх на форуме TechWeek'),
+      img('16', 3, 2400, 1599, 'Награждение победителей международных Венчурных игр на форуме TechWeek'),
+    ],
+  },
+  {
+    id: 'event-15',
+    year: '2026',
+    date: '2026-11-14',
+    title: 'Форум Investment Leaders',
+    summary: '19-е Венчурные игры от Daily Challenge на форуме Investment Leaders (14 ноября 2026)',
+    description: 'Команда Daily Challenge организовала на форуме трек «Новый русский венчур» 2026. В программе трека:',
+    highlights: [
+      'Стендап фаундеров',
+      'Стендап инвесторов',
+      'M&A-секция',
+      'Венчурные игры',
+      'Бар «Будущее»',
+      'Afterparty после форума',
+    ],
+    gallery: [
+      img('15', 1, 2400, 1599, 'Финалисты и ведущие 19-х Венчурных игр на форуме Investment Leaders'),
+      img('15', 2, 2400, 1599, 'Раунд «Питч без презентации» на форуме Investment Leaders'),
+      img('15', 3, 2400, 1599, 'Раунд «Конкурс сюрприз» на форуме Investment Leaders'),
+    ],
+  },
   {
     id: 'event-14',
     year: '2026',
