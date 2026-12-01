@@ -26,6 +26,10 @@ export const metadata: Metadata = {
     'инвесторы',
     'лига вузов',
     'студенческие стартапы',
+    'международные венчурные игры',
+    'TechWeek',
+    'Investment Leaders',
+    'Новый русский венчур',
   ],
   authors: [{ name: site.organizer.name, url: site.organizer.url }],
   publisher: site.organizer.name,
@@ -60,59 +64,61 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site.url}/#organization`,
-      name: site.name,
-      alternateName: site.legalName,
-      url: site.url,
-      logo: `${site.url}/icon-512.png`,
-      description: site.seoDescription,
-      parentOrganization: { '@type': 'Organization', name: site.organizer.name, url: site.organizer.url },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      inLanguage: 'ru-RU',
-      publisher: { '@id': `${site.url}/#organization` },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${site.url}/#faq`,
-      mainEntity: faq.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    },
-    ...(isUpcoming(upcomingGame)
-      ? [
-          {
-            '@type': 'Event',
-            '@id': `${site.url}/#${upcomingGame.id}`,
-            name: `${site.name} на ${upcomingGame.title}`,
-            description: upcomingGame.paragraphs[1],
-            startDate: upcomingGame.startDate,
-            eventStatus: 'https://schema.org/EventScheduled',
-            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-            image: `${site.url}${upcomingGame.poster.src}`,
-            url: `${site.url}/#${upcomingGame.id}`,
-            location: {
-              '@type': 'Place',
-              name: 'Центр международной торговли',
-              address: upcomingGame.address,
+function buildJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${site.url}/#organization`,
+        name: site.name,
+        alternateName: site.legalName,
+        url: site.url,
+        logo: `${site.url}/icon-512.png`,
+        description: site.seoDescription,
+        parentOrganization: { '@type': 'Organization', name: site.organizer.name, url: site.organizer.url },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        inLanguage: 'ru-RU',
+        publisher: { '@id': `${site.url}/#organization` },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${site.url}/#faq`,
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+      ...(isUpcoming(upcomingGame)
+        ? [
+            {
+              '@type': 'Event',
+              '@id': `${site.url}/#${upcomingGame.id}`,
+              name: `${site.name} на ${upcomingGame.title}`,
+              description: upcomingGame.paragraphs[1],
+              startDate: upcomingGame.startDate,
+              eventStatus: 'https://schema.org/EventScheduled',
+              eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+              image: `${site.url}${upcomingGame.poster.src}`,
+              url: `${site.url}/#${upcomingGame.id}`,
+              location: {
+                '@type': 'Place',
+                name: 'Центр международной торговли',
+                address: upcomingGame.address,
+              },
+              organizer: { '@type': 'Organization', name: site.organizer.name, url: site.organizer.url },
             },
-            organizer: { '@type': 'Organization', name: site.organizer.name, url: site.organizer.url },
-          },
-        ]
-      : []),
-  ],
-};
+          ]
+        : []),
+    ],
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -129,7 +135,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <BackToTop />
         </MotionProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }} />
       </body>
     </html>
   );
