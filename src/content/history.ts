@@ -229,3 +229,8 @@ export const historyEvents: readonly HistoryEvent[] = [
     ],
   },
 ];
+
+export const lastEventDate = historyEvents.reduce<string>(
+  (latest, event) => (event.date && event.date > latest ? event.date : latest),
+  '2024-01-01',
+);

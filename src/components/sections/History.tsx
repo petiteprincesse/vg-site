@@ -11,7 +11,7 @@ import styles from './History.module.css';
 
 const items: AccordionItemModel[] = historyEvents.map((event) => ({
   id: event.id,
-  aside: event.year,
+  aside: event.date ? <time dateTime={event.date}>{event.year}</time> : event.year,
   title: event.title,
   panel: (
     <div className={styles.panel}>

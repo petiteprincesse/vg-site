@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import { inter, tektur } from '@/lib/fonts';
 import { site } from '@/content/site';
 import { faq } from '@/content/faq';
+import { hero } from '@/content/hero';
+import { lastEventDate } from '@/content/history';
+import { teamGroups } from '@/content/team';
 import { isUpcoming, upcomingGame } from '@/content/upcoming';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
@@ -77,6 +80,35 @@ function buildJsonLd() {
         logo: `${site.url}/icon-512.png`,
         description: site.seoDescription,
         parentOrganization: { '@type': 'Organization', name: site.organizer.name, url: site.organizer.url },
+        foundingDate: '2024',
+        areaServed: { '@type': 'Country', name: 'Россия' },
+        knowsAbout: [
+          'венчурные инвестиции',
+          'питчинг стартапов',
+          'технологическое предпринимательство',
+          'студенческие стартапы',
+          'корпоративные инновации',
+        ],
+        employee: teamGroups.flatMap((group) =>
+          group.members.map((member) => ({
+            '@type': 'Person',
+            name: member.name,
+            ...(member.role ? { jobTitle: member.role } : {}),
+            image: `${site.url}${member.photo.src}`,
+          })),
+        ),
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${site.url}/#webpage`,
+        url: `${site.url}/`,
+        name: site.title,
+        description: site.seoDescription,
+        inLanguage: 'ru-RU',
+        isPartOf: { '@id': `${site.url}/#website` },
+        about: { '@id': `${site.url}/#organization` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}${hero.image.src}`, caption: hero.image.alt },
+        dateModified: lastEventDate,
       },
       {
         '@type': 'WebSite',
