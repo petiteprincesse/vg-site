@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { ChevronDownIcon } from './icons';
 import styles from './Accordion.module.css';
@@ -12,6 +12,14 @@ export type AccordionItemModel = {
   panel: ReactNode;
 };
 
+type AccordionItemState = { open: boolean; visited: boolean };
+
+const AccordionItemContext = createContext<AccordionItemState>({ open: true, visited: true });
+
+export function useAccordionItem(): AccordionItemState {
+  return useContext(AccordionItemContext);
+}
+
 type AccordionProps = {
   items: readonly AccordionItemModel[];
   defaultOpenId?: string;
@@ -20,7 +28,12 @@ type AccordionProps = {
 
 export function Accordion({ items, defaultOpenId, className }: AccordionProps) {
   const [openId, setOpenId] = useState<string | undefined>(defaultOpenId);
+  const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set(defaultOpenId ? [defaultOpenId] : []));
   const uid = useId();
+
+  useEffect(() => {
+    if (openId) setVisited((prev) => (prev.has(openId) ? prev : new Set(prev).add(openId)));
+  }, [openId]);
 
   useEffect(() => {
     const ids = new Set(items.map((item) => item.id));
@@ -77,7 +90,11 @@ export function Accordion({ items, defaultOpenId, className }: AccordionProps) {
               className={styles.panel}
               inert={!open}
             >
-              <div className={styles.panelInner}>{item.panel}</div>
+              <div className={styles.panelInner}>
+                <AccordionItemContext.Provider value={{ open, visited: open || visited.has(item.id) }}>
+                  {item.panel}
+                </AccordionItemContext.Provider>
+              </div>
             </div>
           </div>
         );

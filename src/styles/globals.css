@@ -77,6 +77,10 @@ button {
   border-radius: var(--radius-sm);
 }
 
+html[data-lightbox] {
+  overflow: hidden;
+}
+
 ::selection {
   background: var(--color-fg);
   color: var(--color-bg);

@@ -1,5 +1,3 @@
-import Image, { getImageProps } from 'next/image';
-import type { CSSProperties } from 'react';
 import { historyEvents, historySection } from '@/content/history';
 import { Accordion, type AccordionItemModel } from '@/components/ui/Accordion';
 import { Section } from '@/components/layout/Section';
@@ -8,11 +6,8 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Typewriter } from '@/components/motion/Typewriter';
 import grid from '@/styles/grid.module.css';
 import { cn } from '@/lib/cn';
+import { EventGallery } from './EventGallery';
 import styles from './History.module.css';
-
-function posterUrl(src: string) {
-  return getImageProps({ src, alt: '', width: 480, height: 360 }).props.src;
-}
 
 const items: AccordionItemModel[] = historyEvents.map((event) => ({
   id: event.id,
@@ -34,37 +29,7 @@ const items: AccordionItemModel[] = historyEvents.map((event) => ({
         ) : null}
       </div>
 
-      <ul className={styles.gallery} style={{ '--cols': Math.max(3, event.gallery.length) } as CSSProperties}>
-        {event.gallery.map((media, index) => (
-          <li
-            key={`${event.id}-${index}`}
-            className={styles.shot}
-            style={{ '--i': index } as CSSProperties}
-          >
-            {media.kind === 'image' ? (
-              <Image
-                src={media.src}
-                alt={media.alt}
-                fill
-                sizes="(max-width: 639px) 50vw, (max-width: 1279px) 33vw, 23vw"
-                className={styles.shotImage}
-              />
-            ) : (
-              <video
-                className={styles.shotImage}
-                src={media.src}
-                poster={posterUrl(media.poster)}
-                aria-label={media.alt}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-              />
-            )}
-          </li>
-        ))}
-      </ul>
+      <EventGallery title={event.title} gallery={event.gallery} />
     </div>
   ),
 }));
