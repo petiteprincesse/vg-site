@@ -16,7 +16,7 @@ import { partnerCategories, partners, partnersSection, type Partner, type Partne
 import { ButtonLink } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { Bracket } from '@/components/ui/Bracket';
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/ui/icons';
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/components/ui/icons';
 import { Section } from '@/components/layout/Section';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { ImageReveal } from '@/components/motion/ImageReveal';
@@ -41,13 +41,14 @@ type StripCardProps = {
   length: number;
   wrap: boolean;
   hidden: boolean;
+  linked: boolean;
   children: ReactNode;
 };
 
-function StripCard({ offset, slot, length, wrap, hidden, children }: StripCardProps) {
+function StripCard({ offset, slot, length, wrap, hidden, linked, children }: StripCardProps) {
   const position = useTransform(offset, (value) => (wrap ? wrapSlot(slot, value, length) : slot));
   return (
-    <motion.li className={styles.card} style={{ '--pos': position } as MotionStyle} aria-hidden={hidden || undefined}>
+    <motion.li className={cn(styles.card, linked && styles.linked)} style={{ '--pos': position } as MotionStyle} aria-hidden={hidden || undefined}>
       {children}
     </motion.li>
   );
@@ -184,8 +185,16 @@ export function Partners() {
               const partner = visible[slot % count] as Partner;
               const hidden = slot >= count;
               return (
-                <StripCard key={`${length}:${loop}:${slot}`} offset={offset} slot={slot} length={length} wrap={loop} hidden={hidden}>
-                  <Bracket side="start" className={styles.cardBracket} />
+                <StripCard
+                  key={`${length}:${loop}:${slot}`}
+                  offset={offset}
+                  slot={slot}
+                  length={length}
+                  wrap={loop}
+                  hidden={hidden}
+                  linked={Boolean(partner.href)}
+                >
+                  <Bracket side="start" glow={Boolean(partner.href)} className={styles.cardBracket} />
                   <Image
                     src={partner.logo.src}
                     alt={hidden ? '' : partner.name}
@@ -200,7 +209,10 @@ export function Partners() {
                       partner.logo.fit === 'badge' && styles.logoBadge,
                     )}
                   />
-                  <Bracket side="end" className={styles.cardBracket} />
+                  <Bracket side="end" glow={Boolean(partner.href)} className={styles.cardBracket} />
+                  {partner.href ? (
+                    <ArrowUpRightIcon className={styles.linkBadge} />
+                  ) : null}
                   {partner.href ? (
                     <a
                       href={partner.href}

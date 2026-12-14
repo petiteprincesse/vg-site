@@ -4,6 +4,6 @@
   z-index: calc(var(--z-header) + 1);
   height: 3px;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #0a8fe6, #1313a8 55%, #0a8fe6);
+  background: linear-gradient(90deg, var(--color-brand), var(--color-brand-deep) 55%, var(--color-brand));
   pointer-events: none;
 }

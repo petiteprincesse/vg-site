@@ -9,6 +9,8 @@
   --color-separator: #c6c6c6;
   --color-placeholder: #c6c6c6;
   --color-danger: #c8102e;
+  --color-brand: #0a8fe6;
+  --color-brand-deep: #1313a8;
 
   --surface: var(--color-bg);
   --on-surface: var(--color-fg);
