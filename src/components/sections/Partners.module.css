@@ -96,6 +96,17 @@
   transform: scale(1.04);
 }
 
+.cardLink {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cardLink:focus-visible {
+  outline-offset: -2px;
+}
+
 .logo {
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }

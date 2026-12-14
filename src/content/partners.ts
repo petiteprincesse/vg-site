@@ -46,8 +46,9 @@ export const partners: readonly Partner[] = [
   },
   {
     id: 'kvindo',
-    name: 'Kvindo',
+    name: 'Kvindo — облачные решения для бизнеса',
     categories: ['tech'],
+    href: 'https://kvindo.ru',
     logo: { src: '/img/partners/kvindo.svg', width: 378, height: 86, fit: 'contain' },
   },
   {

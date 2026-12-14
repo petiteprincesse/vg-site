@@ -11,7 +11,7 @@ import {
   type MotionStyle,
   type MotionValue,
 } from 'motion/react';
-import { useCallback, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { partnerCategories, partners, partnersSection, type Partner, type PartnerCategoryId } from '@/content/partners';
 import { ButtonLink } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -27,6 +27,7 @@ import { cn } from '@/lib/cn';
 import styles from './Partners.module.css';
 
 const MAX_PER_VIEW = 4;
+const SWIPE_THRESHOLD = 40;
 const MAX_LEAD = 3;
 const SLIDE_SPRING = { type: 'spring', stiffness: 260, damping: 34, restDelta: 0.001 } as const;
 
@@ -58,6 +59,7 @@ export function Partners() {
   const offset = useMotionValue(0);
   const target = useRef(0);
   const swipeStart = useRef<number | null>(null);
+  const swiped = useRef(false);
   const reduce = useReducedMotion();
 
   const visible = useMemo(
@@ -99,13 +101,22 @@ export function Partners() {
 
   const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
     swipeStart.current = event.clientX;
+    swiped.current = false;
   };
 
   const onPointerUp = (event: PointerEvent<HTMLUListElement>) => {
     if (swipeStart.current === null) return;
     const distance = event.clientX - swipeStart.current;
     swipeStart.current = null;
-    if (Math.abs(distance) > 40) slide(distance < 0 ? 1 : -1);
+    if (Math.abs(distance) <= SWIPE_THRESHOLD) return;
+    swiped.current = true;
+    slide(distance < 0 ? 1 : -1);
+  };
+
+  const onClickCapture = (event: MouseEvent<HTMLUListElement>) => {
+    if (!swiped.current) return;
+    swiped.current = false;
+    event.preventDefault();
   };
 
   return (
@@ -163,6 +174,7 @@ export function Partners() {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerCancel={() => (swipeStart.current = null)}
+            onClickCapture={onClickCapture}
             initial={{ opacity: 0, filter: 'blur(6px)' }}
             animate={{ opacity: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, filter: 'blur(6px)' }}
@@ -189,6 +201,17 @@ export function Partners() {
                     )}
                   />
                   <Bracket side="end" className={styles.cardBracket} />
+                  {partner.href ? (
+                    <a
+                      href={partner.href}
+                      target="_blank"
+                      rel="noopener"
+                      className={styles.cardLink}
+                      aria-label={`Сайт партнёра ${partner.name} (откроется в новой вкладке)`}
+                      tabIndex={hidden ? -1 : undefined}
+                      draggable={false}
+                    />
+                  ) : null}
                 </StripCard>
               );
             })}
